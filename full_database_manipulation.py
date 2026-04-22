@@ -100,6 +100,15 @@ def make_list_of_prices_per_code(store_file_path, store, search_item_code, price
                     min_for_discount = int(split_line[4])
                 except ValueError:
                     min_for_discount = None
+                try:
+                    unit_price = float(split_line[5])
+                except ValueError:
+                    unit_price = None
+                try:
+                    item_unit = split_line[6]
+                except ValueError:
+                    item_unit = None
+
 
                 if discount_price and min_for_discount:
                     normal_price_item_num = number_of_items % min_for_discount
@@ -120,6 +129,11 @@ def make_list_of_prices_per_code(store_file_path, store, search_item_code, price
                         'productName': split_line[1],
                         'stores': {store: price}
                     }
+
+                if item_unit and unit_price:
+                    prices_dict['itemUnit'] = item_unit
+                    prices_dict['unitPrice'] = unit_price
+
     return prices_dict
 
 

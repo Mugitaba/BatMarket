@@ -84,6 +84,13 @@ async function makeRunSearch(queryValue) {
        const highPrice = product.highPrice;
        const lowDiscount = product.lowDiscount;
        const highDiscount = product.highDiscount;
+       let itemUnit = product.itemUnit;
+       let unitPrice = product.unitPrice;
+
+       if (!unitPrice || !itemUnit) {
+        unitPrice = 0;
+        itemUnit = 'כלום'
+       };
 
        if (productName) {
            tableBody.innerHTML += `
@@ -111,7 +118,7 @@ async function makeRunSearch(queryValue) {
                            </div>
                        </td>
                        <td>${lowDiscount.toFixed(2)} - ${highDiscount.toFixed(2)}</td>
-                       <td>${lowPrice.toFixed(2)} - ${highPrice.toFixed(2)}</td>
+                       <td>${lowPrice.toFixed(2)} - ${highPrice.toFixed(2)}<br> ${unitPrice.toFixed(2)} עבור ${itemUnit}</td>
                        <td>
                            <button
                                class="product-button"
