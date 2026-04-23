@@ -55,9 +55,8 @@ def list_code_name_stores():
 
 
 def search_by_name(name):
-    list_code_name_stores()
     dict_of_matching_codes = {}
-    name_parts = name.split(' ')
+    name_parts = name.lower().split(' ')
     option_count = 0
 
     for file in os.listdir(gz_file_path):
@@ -65,16 +64,21 @@ def search_by_name(name):
             with open(f'{gz_file_path}/{file}', 'r', encoding='utf-8') as json_file:
                 data = json.load(json_file)
                 for key, value in data.items():
-                    for name in value['names']:
-                        is_value = True
+                    is_match = False
+                    for item_name in value['names']:
+                        all_parts_found = True
+                        normalized_item_name = item_name.lower()
                         for part in name_parts:
-                            if part not in name:
-                                is_value = False
-                                continue
-                    if is_value:
+                            if part not in normalized_item_name:
+                                all_parts_found = False
+                                break
+                        if all_parts_found:
+                            is_match = True
+                            break
+                    
+                    if is_match:
                         option_count += 1
                         dict_of_matching_codes[key] = value
-                        print(option_count)
                 if option_count > 50:
                     return dict_of_matching_codes
 

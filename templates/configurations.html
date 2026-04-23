@@ -2,12 +2,93 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Backend Configurations</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     </head>
-    <body>
-        <h1>Everything you need to find under the hood</h1>
-        <button id="scrapeAllButton" class="js-scrape-runner-button scrape-runner-button">Run a scrape for all sources</button>
-        <p class="js-status-update"></p>
+    <body class="bg-light">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card shadow">
+                        <div class="card-header bg-dark text-white">
+                            <h1 class="h3 mb-0">
+                                <i class="fas fa-cog me-2"></i>
+                                Backend Configurations
+                            </h1>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">System Management</h5>
+                            <p class="card-text">Manage data scraping and system operations from here.</p>
+
+                            <div class="d-grid gap-3">
+                                <button id="scrapeAllButton" class="btn btn-primary btn-lg js-scrape-runner-button">
+                                    <i class="fas fa-sync me-2"></i>
+                                    Run a scrape for all sources
+                                </button>
+
+                                <div class="alert alert-info" role="alert">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    <strong>Status:</strong>
+                                    <span class="js-status-update">Ready to scrape</span>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Quick Actions</h6>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">
+                                            <a href="/" class="text-decoration-none">
+                                                <i class="fas fa-home me-2"></i>
+                                                Back to Search
+                                            </a>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <a href="/list-prices" class="text-decoration-none">
+                                                <i class="fas fa-list me-2"></i>
+                                                View Shopping List
+                                            </a>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <a href="/optimal-cart" class="text-decoration-none">
+                                                <i class="fas fa-calculator me-2"></i>
+                                                Optimal Cart
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>System Info</h6>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">
+                                            <strong>Last Update:</strong>
+                                            <span id="last-update">Unknown</span>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <strong>Data Sources:</strong>
+                                            <span>4 supermarkets</span>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <strong>Version:</strong>
+                                            <span>1.0.0</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer text-muted text-center">
+                            © Omer Cohen Gil 2025 - BatMarket Admin Panel
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
         <script src="{{ url_for('static', filename='configurationsPanel.js') }}"></script>
     </body>
 </html>

@@ -18,7 +18,7 @@ def save_results(file_name, all_codes):
                 bcode = cleanup_csv(all_codes[code][1])
                 price = cleanup_csv(all_codes[code][2])
                 date = cleanup_csv(all_codes[code][3])
-                f.write(f'{name},{bcode},{[price]},{date}\n')
+                f.write(f'{name},{bcode},{price},{date}\n')
 
 def save_logs(log):
     with open(f'data_files/run_logs.txt', 'a') as log_file:

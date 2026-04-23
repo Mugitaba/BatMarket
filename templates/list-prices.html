@@ -1,54 +1,158 @@
 <!DOCTYPE html>
-<html lang="heb">
+<html lang="heb" dir="rtl">
 	<head>
 		<title>רשימת קניות</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 		<link rel="stylesheet" href="{{ url_for('static', filename='search-page.css') }}">
 	</head>
-	<body>
-        <div class="right-top-section">
-            <div class="header-div">
-                <img src="{{ url_for('static', filename='batmarket_icon.png') }}" class="header-picture js-header-pictre">
-            </div>
-            <h1 class="right-to-left">המוצרים שנבחרו:</h1>
-            <div class="top-full-bar">
-            </div>
-            <datalist id="possible-products" class="js-possible-products">
-                <option value="התחילו להקיש על מנת לקבל הצעות למוצרים"></option>
-            </datalist>
-        </div>
-		<div class="main-site-content list-prices-table">
-			<table>
-				<thead>
-					<tr>
-                        <th>
-							וולט מרקט
-							 <img src="/static/logos/wolt.png" class="store-logo">
-						</th>
-						<th>
-							ויקטורי
-							 <img src="/static/logos/victory.png" class="store-logo">
-						</th>
-						<th>
-							שופרסל
-							 <img src="/static/logos/shufersal.png" class="store-logo">
-						</th>
-						<th>
-							קרפור
-							 <img src="/static/logos/carfur.png" class="store-logo">
-						</th>
-						<th>
-							מוצר
-						</th>
-					</tr>
-				</thead>
-				<tbody class="js-prices-table"></tbody>
-			</table>
+	<body class="bg-light">
+		<div class="container-fluid">
+			<!-- Header -->
+			<div class="row bg-primary text-white py-4">
+				<div class="col-12 text-center">
+					<img src="{{ url_for('static', filename='batmarket_icon.png') }}" class="header-picture mb-3 js-header-picture" alt="BatMarket Logo">
+					<h1 class="display-5 fw-bold">רשימת הקניות שלי</h1>
+					<p class="lead">השוואת מחירים לכל המוצרים ברשימה</p>
+				</div>
+			</div>
+
+			<!-- Shopping List Actions -->
+			<div class="row py-3 bg-white">
+				<div class="col-12 text-center">
+					<div class="btn-group" role="group">
+						<button class="btn btn-success btn-lg" onclick="window.location.href='/optimal-cart'">
+							<i class="fas fa-calculator me-2"></i>
+							חשב סל אופטימלי
+						</button>
+						<button class="btn btn-primary btn-lg" onclick="window.location.href='/'">
+							<i class="fas fa-plus me-2"></i>
+							הוסף מוצרים
+						</button>
+						<button class="btn btn-danger btn-lg" onclick="clearShoppingList()">
+							<i class="fas fa-trash me-2"></i>
+							נקה רשימה
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Price Comparison Table -->
+			<div class="row">
+				<div class="col-12">
+					<div class="card shadow-sm">
+						<div class="card-header bg-dark text-white">
+							<h5 class="mb-0">
+								<i class="fas fa-balance-scale me-2"></i>
+								השוואת מחירים ברשתות השונות
+							</h5>
+						</div>
+						<div class="card-body">
+							<div class="table-responsive">
+								<table class="table table-striped table-hover">
+									<thead class="table-dark">
+										<tr>
+											<th scope="col">
+												<img src="/static/logos/wolt.png" class="store-logo me-2" alt="Wolt">
+												וולט מרקט
+											</th>
+											<th scope="col">
+												<img src="/static/logos/victory.png" class="store-logo me-2" alt="Victory">
+												ויקטורי
+											</th>
+											<th scope="col">
+												<img src="/static/logos/shufersal.png" class="store-logo me-2" alt="Shufersal">
+												שופרסל
+											</th>
+											<th scope="col">
+												<img src="/static/logos/carfur.png" class="store-logo me-2" alt="Carfur">
+												קרפור
+											</th>
+											<th scope="col">
+												<i class="fas fa-box me-2"></i>
+												מוצר
+											</th>
+											<th scope="col">
+												<i class="fas fa-cogs me-2"></i>
+												פעולות
+											</th>
+										</tr>
+									</thead>
+									<tbody class="js-prices-table">
+										<!-- Shopping list items will be populated here -->
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Missing Items Alert -->
+			<div class="row mt-3">
+				<div class="col-12">
+					<div class="alert alert-warning js-missing-items d-none" role="alert">
+						<i class="fas fa-exclamation-triangle me-2"></i>
+						<strong>שים לב:</strong>
+						<span class="missing-items-section">חלק מהמוצרים לא נמצאו בכל הרשתות</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- Summary Card -->
+			<div class="row mt-3">
+				<div class="col-md-6">
+					<div class="card shadow-sm">
+						<div class="card-header bg-success text-white">
+							<h6 class="mb-0">
+								<i class="fas fa-chart-line me-2"></i>
+								סיכום לפי רשת
+							</h6>
+						</div>
+						<div class="card-body">
+							<div id="store-summary">
+								<!-- Store totals will be populated here -->
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="card shadow-sm">
+						<div class="card-header bg-info text-white">
+							<h6 class="mb-0">
+								<i class="fas fa-lightbulb me-2"></i>
+								המלצות חיסכון
+							</h6>
+						</div>
+						<div class="card-body">
+							<div id="savings-tips">
+								<!-- Savings recommendations will be populated here -->
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
 		</div>
-		<p class="missing-items-section right-to-left"></p>
-		<footer>
-            <a href="/">לחיפוש מוצרים נוספים</a>
-			<p class="rights-reseved">© Omer Cohen Gil 2025</p>
+
+		<!-- Footer -->
+		<footer class="bg-dark text-white text-center py-3 mt-5">
+			<div class="container">
+				<p class="mb-2">
+					<a href="/" class="text-light text-decoration-none">
+						<i class="fas fa-arrow-left me-2"></i>
+						לחיפוש מוצרים נוספים
+					</a>
+				</p>
+				<p class="mb-0">© Omer Cohen Gil 2025</p>
+			</div>
 		</footer>
+
+		<datalist id="possible-products" class="js-possible-products">
+			<option value="התחילו להקיש על מנת לקבל הצעות למוצרים"></option>
+		</datalist>
+
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 		<script type="module" src="{{ url_for('static', filename='listPrices.js') }}"></script>
 	</body>
 </html>

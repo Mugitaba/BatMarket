@@ -3,80 +3,133 @@
 	<head>
 		<title>Codes and Stores</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 		<link rel="stylesheet" href="{{ url_for('static', filename='search-page.css') }}">
 	</head>
-	<body>
-		<div class="full-top-section">
-			<div class="left-top-section">
-				<div class="sidebar-container">
-					<img src="{{ url_for('static', filename='shopping_list_list.png') }}" class="sidebar-visible">
-					<ul class="sidebar-list-item js-sidebar-list-item right-to-left"></ul>
-					<!-- <button class="view-shopping-list js-view-shopping-list">לרשימת הקניות שלי</button> -->
+	<body class="bg-light">
+		<div class="container-fluid">
+			<div class="row">
+				<!-- Sidebar -->
+				<div class="col-md-3 col-lg-2 px-0 bg-dark text-white min-vh-100">
+					<div class="d-flex flex-column p-3">
+						<h5 class="text-center mb-4">
+							<i class="fas fa-shopping-cart me-2"></i>
+							רשימת הקניות
+						</h5>
+						<ul class="nav flex-column js-sidebar-list-item" id="shopping-list">
+							<li class="nav-item">
+								<span class="text-muted small">הרשימה ריקה</span>
+							</li>
+						</ul>
+						<div class="mt-auto">
+							<button class="btn btn-outline-light w-100 js-view-shopping-list mb-2">
+								<i class="fas fa-list me-2"></i>
+								לרשימת הקניות
+							</button>
+							<div class="text-center">
+								<small class="text-muted">סה״כ: <span id="total-price">₪0.00</span></small>
+							</div>
+						</div>
+					</div>
 				</div>
-			</div>
-			<div class="right-top-section">
-				<div class="header-div">
-					<img src="{{ url_for('static', filename='batmarket_icon.png') }}" class="header-picture">
-				</div>
-				<h1 class="right-to-left">חיפוש מחירים בסופרמרקטים אונליין</h1>
-                <div class="over-panel">
 
-                </div>
-				<div class="top-full-bar">
-					<button class="toolkit-belt view-optimal-cart js-view-optimal-cart">
-                        <img src="{{ url_for('static', filename='TwoFace.png') }}" class="minor-header-image">
-                        <span class="flex-bottom">לסל הקניות  <br> האופטימלי</span>
-                    </button>
-					<button class="js-view-shopping-list toolkit-belt">
-                        <img src="{{ url_for('static', filename='Penguin.png') }}" class="minor-header-image">
-                        <span class="flex-bottom">לרשימת <br> הקניות</span>
-                    </button>
-					<div class="top-search-box">
-                        <form id="Bar-code-form" class="search-bar"  accept-charset="utf-8">
-                            <div class="search-container">
-                                <img src="{{ url_for('static', filename='Joker.png') }}" class="minor-header-image">
-                                <div class="search-row">
-                                    <input type= "text" placeholder="כאן מחפשים.ות" class="js-search-box search-box flex-bottom" list="possible-products">
-                                    <button class="js-submit-search-button submit-search-button toolkit-belt" type="submit">
-                                        <img src="{{ url_for('static', filename='Riddler.png') }}" class="small-header-image">
-                                        <span>חיפוש</span>
-                                    </button>
-                                    <img src="/static/animations/spinner.gif" class="js-loading-image loading-image" id="spinnerImage">
-                                </div>
-                            </div>
-                        </form>
-                    </div>
+				<!-- Main Content -->
+				<div class="col-md-9 col-lg-10">
+					<div class="row bg-primary text-white py-4">
+						<div class="col-12 text-center">
+							<img src="{{ url_for('static', filename='batmarket_icon.png') }}" class="header-picture mb-3" alt="BatMarket Logo">
+							<h1 class="display-5 fw-bold">חיפוש מחירים בסופרמרקטים אונליין</h1>
+						</div>
+					</div>
+
+					<div class="row py-4 bg-white">
+						<div class="col-12">
+							<div class="d-flex justify-content-center align-items-center gap-3 flex-wrap">
+								<button class="btn btn-success btn-lg js-view-optimal-cart">
+									<i class="fas fa-calculator me-2"></i>
+									לסל הקניות האופטימלי
+								</button>
+
+								<div class="input-group" style="max-width: 500px;">
+									<span class="input-group-text">
+										<i class="fas fa-search"></i>
+									</span>
+									<input type="text" class="form-control form-control-lg js-search-box"
+										   placeholder="הקלד שם מוצר לחיפוש..."
+										   list="possible-products"
+										   aria-label="חיפוש מוצרים">
+									<button class="btn btn-primary js-submit-search-button">
+										<i class="fas fa-search me-2"></i>
+										חיפוש
+									</button>
+								</div>
+
+								<div class="spinner-border text-primary js-loading-image d-none" role="status">
+									<span class="visually-hidden">טוען...</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Search Results -->
+					<div class="row">
+						<div class="col-12">
+							<div class="card shadow-sm">
+								<div class="card-body">
+									<div class="table-responsive">
+										<table class="table table-hover table-striped js-prices-table">
+											<thead class="table-dark">
+												<tr>
+													<th scope="col">
+														<i class="fas fa-cart-plus me-2"></i>
+														הוספה לרשימה
+													</th>
+													<th scope="col">
+														<i class="fas fa-tags me-2"></i>
+														מחיר הנחה
+													</th>
+													<th scope="col">
+														<i class="fas fa-tag me-2"></i>
+														מחיר רגיל
+													</th>
+													<th scope="col">
+														<i class="fas fa-box me-2"></i>
+														מוצר
+													</th>
+												</tr>
+											</thead>
+											<tbody>
+												<!-- Results will be populated here -->
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
 				</div>
-				<datalist id="possible-products" class="js-possible-products">
-					<option value="התחילו להקיש על מנת לקבל הצעות למוצרים"></option>
-				</datalist>
 			</div>
 		</div>
-		<div class="main-site-content">
-			<table>
-				<thead>
-					<tr>
-						<th>
-							הוספה לרשימה
-						</th>
-						<th>
-							תווך מחירי הנחה
-						</th>
-						<th>
-							תווך מחירים רגילים
-						</th>
-						<th>
-							מוצר
-						</th>
-					</tr>
-				</thead>
-				<tbody class="js-prices-table"></tbody>
-			</table>
-		</div>
-		<footer>
-			<p class="rights-reseved">© Omer Cohen Gil 2025</p>
-			<a href="/backend-stuff">For internal configurations</a>
+
+		<!-- Footer -->
+		<footer class="bg-dark text-white text-center py-3 mt-5">
+			<div class="container">
+				<p class="mb-2">
+					<a href="/backend-stuff" class="text-light text-decoration-none">
+						<i class="fas fa-cog me-2"></i>
+						לניהול מערכת
+					</a>
+				</p>
+				<p class="mb-0">© Omer Cohen Gil 2025</p>
+			</div>
 		</footer>
+
+		<datalist id="possible-products" class="js-possible-products">
+			<option value="התחילו להקיש על מנת לקבל הצעות למוצרים">
+		</datalist>
+
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 		<script type="module" src="{{ url_for('static', filename='searchPage.js') }}"></script>
 	</body>
 </html>

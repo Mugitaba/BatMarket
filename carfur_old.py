@@ -97,7 +97,7 @@ def get_carfur_prices(price_links):
         products_and_prices, n = download_and_extract_file(link, n)
         if not products_and_prices:
             continue
-        if 'Items' in products_and_prices['Root']:
+        if products_and_prices.get('Root') and 'Items' in products_and_prices['Root']:
             root = products_and_prices['Root']['Items']['Item']
             full_list_of_items.append(map_price_data(root, carfur.name))
         else:
